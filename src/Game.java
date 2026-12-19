@@ -7,6 +7,7 @@ public class Game {
     public void game(Card[] deck) {
         deck = initializeDeck();
         boolean playing = true;
+        int playerScore = 0;
         while (playing) {
             System.out.println("Draw a card?");
             Scanner scanner = new Scanner(System.in);
@@ -19,11 +20,14 @@ public class Game {
                     if (!card.played) {
                         cardFound = true;
                         card.played = true;
+                        playerScore += card.value;
                         System.out.print(card.face);
                         System.out.print(" of ");
                         System.out.print(card.suite);
                         System.out.print(" ");
                         System.out.println(card.played);
+                        System.out.print("playerScore: ");
+                        System.out.println(playerScore);
                     }
                 }
             }
@@ -38,8 +42,6 @@ public class Game {
         for (int i = 0; i < 52; i++) {
             Card card = new Card();
 
-            card.deckSpot = i;
-
             if (i < 13) {
                 card.suite = Suite.Clubs;
             }
@@ -53,12 +55,12 @@ public class Game {
                 card.suite = Suite.Spades;
             }
 
-            card.value = (i+1) % 13;
-            if (card.value == 0) {
-                card.value = 13;
+            int numInSuite = (i+1) % 13;
+            if (numInSuite == 0) {
+                numInSuite = 13;
             }
 
-            card.face = card.faceFromValue(card.value);
+            card.setFieldsFromNumInSuite(numInSuite);
 
             card.played = false;
 
