@@ -2,7 +2,7 @@ public class Card {
     public Face face;
     public Suite suite;
     public int value;
-    public boolean played;
+    public boolean drawn;
 
     public void setFieldsFromNumInSuite(int numInSuite) {
         if (numInSuite == 1) {

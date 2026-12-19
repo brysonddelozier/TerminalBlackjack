@@ -7,29 +7,17 @@ public class Game {
     public void game(Card[] deck) {
         deck = initializeDeck();
         boolean playing = true;
-        int playerScore = 0;
+        Player dealer = new Player();
+        Player player = new Player();
         while (playing) {
             System.out.println("Draw a card?");
             Scanner scanner = new Scanner(System.in);
             String response = scanner.nextLine();
             if (response.equals("yes")) {
-                boolean cardFound = false;
-                while (!cardFound) {
-                    int rand = ThreadLocalRandom.current().nextInt(0, 52);
-                    Card card = deck[rand];
-                    if (!card.played) {
-                        cardFound = true;
-                        card.played = true;
-                        playerScore += card.value;
-                        System.out.print(card.face);
-                        System.out.print(" of ");
-                        System.out.print(card.suite);
-                        System.out.print(" ");
-                        System.out.println(card.played);
-                        System.out.print("playerScore: ");
-                        System.out.println(playerScore);
-                    }
-                }
+                Card drawnCard = drawCard();
+                System.out.print(drawnCard.face);
+                System.out.print(" of ");
+                System.out.println(drawnCard.suite);
             }
             else {
                 System.out.println("improper input, setting 'playing' to false");
@@ -37,6 +25,7 @@ public class Game {
             }
         }
     }
+
 
     private Card[] initializeDeck(){
         for (int i = 0; i < 52; i++) {
@@ -62,10 +51,25 @@ public class Game {
 
             card.setFieldsFromNumInSuite(numInSuite);
 
-            card.played = false;
+            card.drawn = false;
 
             deck[i] = card;
         }
         return deck;
+    }
+
+
+    private Card drawCard() {
+        boolean cardFound = false;
+        Card card = new Card();
+        while (!cardFound) {
+            int rand = ThreadLocalRandom.current().nextInt(0, 52);
+            card = deck[rand];
+            if (!card.drawn) {
+                cardFound = true;
+                card.drawn = true;
+            }
+        }
+        return card;
     }
 }
